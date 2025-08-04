@@ -131,3 +131,8 @@ export ARKD_UNLOCKER_TYPE="env"
 export ARKD_UNLOCKER_PASSWORD="$PASSWD"
 export ARKD_ALLOW_ZERO_FEES="true"
 ```
+
+### full log
+
+* [20250803-time-sweep-fail.log](https://github.com/user-attachments/files/21569763/20250803-time-sweep-fail.log)
+* [20250803-time-sweep-success.log](https://github.com/user-attachments/files/21569764/20250803-time-sweep-success.log)
