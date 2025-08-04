@@ -1,3 +1,4 @@
+## arkd/ark-cli scripts
 
 ### start-wallet.sh
 
@@ -94,4 +95,88 @@ export ARK_WALLET_DATADIR=./data/regtest/cli1
 export PASSWD=bbbbbbbb
 
 ./cli.sh $@
+```
+
+## others
+
+### bitcoin.conf
+
+```conf
+server=1
+txindex=1
+regtest=1
+
+zmqpubrawblock=tcp://127.0.0.1:28332
+zmqpubrawtx=tcp://127.0.0.1:28333
+
+[regtest]
+#rpcuser=testuser
+#rpcpassword=testpass
+rpcauth=testuser:90d538109436dcea4d3da67f65d6aa00$21214960fe9d1bbd9d5f40ab16212fe9aa3d87a59e2cfef91232729c5de00657
+fallbackfee=0.000001
+
+# SPV
+blockfilterindex=1
+peerblockfilters=1
+```
+
+### start-electrs.sh
+
+```bash
+#!/bin/bash
+
+cnt=0
+while :
+do
+        dl=`bitcoin-cli getblockchaininfo | jq .initialblockdownload`
+        if [ "$dl" == "false" ]; then
+                if [ $cnt -ne 0 ]; then
+                        sleep 10
+                fi
+                break
+        fi
+        cnt=$((cnt+1))
+        sleep 3
+done
+
+ELECTRS=electrs
+
+DATADIR="$HOME/.bitcoin/regtest/electrs"
+NETWORK="regtest"
+RPCUSER="testuser"
+RPCPASS="testpass"
+ZMQ_ADDR="localhost:28332"
+ELECTRUM_URL="localhost:50001"
+REST_URL="0.0.0.0:3002"
+ESPLORA_URL="*"
+
+$ELECTRS --db-dir="$DATADIR" \
+    --network="$NETWORK" \
+    --cookie="${RPCUSER}:${RPCPASS}"  \
+    --zmq-addr="$ZMQ_ADDR" \
+    --electrum-rpc-addr="$ELECTRUM_URL" \
+    --http-addr="$REST_URL" \
+    --cors="$ESPLORA_URL"
+```
+
+### generate.sh
+
+For `bitcoind` regtest block generation.
+
+```bash
+#!/bin/bash
+
+PERIOD=60
+NUM=$1
+if [ "$NUM" == "" ]; then
+        NUM=1
+elif [ "$NUM" == "auto" ]; then
+        while :
+        do
+                date
+                bitcoin-cli generatetoaddress 1 `bitcoin-cli getnewaddress`
+                sleep $PERIOD
+        done
+fi
+bitcoin-cli generatetoaddress $NUM `bitcoin-cli getnewaddress`
 ```
