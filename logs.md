@@ -104,3 +104,30 @@ DEBU[0593] started confirmation stage for round: b41130a2-9f5c-4510-96ed-93189ed
 DEBU[0593] round b41130a2-9f5c-4510-96ed-93189ed4fe7e aborted  error="not enough intents registered 0/1"
 DEBU[0593] started registration stage for new round: 593b5509-2fce-4fc8-a5cf-156adb3b1994
 ```
+
+### environment
+
+```bash
+export ARKD_PORT=7170
+export ARKD_LOG_LEVEL=6
+export ARKD_NO_MACAROONS=true
+export ARKD_VTXO_TREE_EXPIRY=512
+if [ $ARKD_VTXO_TREE_EXPIRY -ge 512 ]; then
+        export ARKD_SCHEDULER_TYPE=gocron
+else
+        export ARKD_SCHEDULER_TYPE=block
+fi
+export ARKD_ROUND_INTERVAL=30
+export ARKD_UNILATERAL_EXIT_DELAY=512
+export ARKD_BOARDING_EXIT_DELAY=1024
+export ARKD_DATADIR=./data/regtest
+export ARKD_WALLET_ADDR=localhost:6060
+export ARKD_ESPLORA_URL=http://localhost:3002
+export ARKD_VTXO_MIN_AMOUNT=1
+export ARKD_LIVE_STORE_TYPE=inmemory
+export ARKD_EVENT_DB_TYPE=badger
+export ARKD_DB_TYPE=sqlite
+export ARKD_UNLOCKER_TYPE="env"
+export ARKD_UNLOCKER_PASSWORD="$PASSWD"
+export ARKD_ALLOW_ZERO_FEES="true"
+```
