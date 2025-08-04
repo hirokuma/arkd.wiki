@@ -1,4 +1,19 @@
 https://t.me/arkade_os/661
+```text
+Sometimes sweep tx is not broadcast even when the VTXO expires. Is this normal?
+
+1. arkd: createwallet, fund 10 BTC and 2 conf
+2. ark-cli: init, fund 1 BTC and 1 conf
+3. ark-cli: settle and generate blocks
+4. Wait for VTXO expiration
+
+* regtest
+* ARKD_VTXO_TREE_EXPIRY=10(block) and ARKD_VTXO_TREE_EXPIRY=512(second)
+
+It seems that the sweep tx is not broadcast when AfterNow() is true.
+https://github.com/arkade-os/arkd/blob/v0.7.0/internal/core/application/sweeper.go#L167
+```
+
 
 ```log
 DEBU[0694] started confirmation stage for round: 34baeb4f-71e3-4b93-8af8-d9948e1631d6
